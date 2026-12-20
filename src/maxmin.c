@@ -1,24 +1,16 @@
-#include <stdio.h>
+#include "array_io.h"
+#include "statistics.h"
 
-void maxmin(int prob1, int prob2, int prob3, int *max, int *min);
-
-int main() {
-    int x, y, z;
-    char check;
-    if (scanf("%d %d %d%c", &x, &y, &z, &check) != 4 && check != '\n' && check != ' ' && check != '\t') {
-        printf("n/a");
-    } else {
-        int max, min;
-        maxmin(x, y, z, &max, &min);
-        printf("%d %d", max, min);
+int main(void) {
+    enum { COUNT = 3 };
+    int values[COUNT];
+    if (!read_values(values, COUNT)) {
+        puts("n/a");
+        return 1;
     }
-    return 0;
-}
 
-void maxmin(int prob1, int prob2, int prob3, int *max, int *min) {
-    *max = *min = prob1;
-    if (prob2 > *max) *max = prob2;
-    if (prob2 < *min) *min = prob2;
-    if (prob3 > *max) *max = prob3;
-    if (prob3 < *min) *min = prob3;
+    int maximum, minimum;
+    maxmin(values, COUNT, &maximum, &minimum);
+    printf("%d %d\n", maximum, minimum);
+    return 0;
 }
